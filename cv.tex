@@ -1,0 +1,193 @@
+% !TeX program = pdflatex
+
+\documentclass[10pt,a4paper]{article}
+
+% -------------------------------------------------
+% PACKAGES
+% -------------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage[left=10mm,right=10mm,top=10mm,bottom=10mm]{geometry}
+
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\usepackage{xcolor}
+
+% Fonts
+\usepackage{fontawesome5}
+\usepackage{FiraSans}
+\usepackage{FiraMono}
+\renewcommand{\familydefault}{\sfdefault}
+
+% -------------------------------------------------
+% COLORS
+% -------------------------------------------------
+\definecolor{bg}{HTML}{0E1116}        % graphite blue-black
+\definecolor{fg}{HTML}{E5E7EB}        % soft light text
+\definecolor{muted}{HTML}{9CA3AF}     % cool gray
+\definecolor{accent}{HTML}{5FAFB9}    % muted teal
+\definecolor{rulec}{HTML}{1F2933}     % divider color
+\definecolor{hackgreen}{HTML}{55FFAA} % bright neon green
+
+
+\hypersetup{
+    colorlinks=true,
+    urlcolor=hackgreen,  % muted teal
+}
+
+% -------------------------------------------------
+% GLOBAL
+% -------------------------------------------------
+\pagecolor{bg}
+\color{fg}
+\pagestyle{empty}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+\setlist[itemize]{
+  leftmargin=*,
+  itemsep=2pt,
+  topsep=2pt
+}
+
+% -------------------------------------------------
+% COMMANDS
+% -------------------------------------------------
+\newcommand{\sectiontitle}[1]{%
+  \vspace{1.4ex}
+  {\small\textbf{\color{accent}#1}}\par
+  \vspace{0.4ex}
+  {\color{rulec}\rule{\linewidth}{0.4pt}}
+  \vspace{0.8ex}
+}
+
+\newcommand{\role}[3]{%
+  \textbf{#1}\hfill{\color{muted}\small #2}\\
+  {\small\color{muted}#3}\par
+}
+
+\newcommand{\mono}[1]{{\ttfamily\small #1}}
+
+% -------------------------------------------------
+% DOCUMENT
+% -------------------------------------------------
+\begin{document}
+
+% =================================================
+% HEADER
+% =================================================
+\begin{center}
+{\LARGE\textbf{FILIP MARIĆ}}\\[0.4ex]
+{\small\color{accent}Cybersecurity Engineer}\\[0.8ex]
+{\small
+\mono{\href{https://github.com/feelqah}{\faGithub\ github} \quad
+\href{https://feelqah.github.io/}{hackzine} \quad
+\href{mailto:fmaric.os@gmail.com}{fmaric.os@gmail.com} \quad
+Osijek, Croatia}
+}
+\end{center}
+
+\vspace{0.4ex}
+{\color{rulec}\rule{\linewidth}{0.6pt}}\\[-0.8em]
+\vspace{0.4ex}
+
+% =================================================
+% COLUMNS
+% =================================================
+\begin{minipage}[t]{0.63\textwidth}
+
+\sectiontitle{EXPERIENCE}
+
+\role{Cybersecurity Engineer}{2022 -- 2025}{Rimac Technology}
+\begin{itemize}
+  \item Performed source code audits (C/C++)
+  \item Performed Static and Dynamic Code Analysis (with SonarQube and Clang Sanitizers)
+  \item Developed a CAN bus fuzzer in C (via SocketCAN)
+  \item Identified a critical issue in the infotainment system (RCE via wifi SSID name)
+  \item Identified multiple issues on the powertrain ECU via CAN Bus fuzzing
+  \item Conducted web application penetration test of internal GraphQL APIs
+\end{itemize}
+
+\vspace{1.2ex}
+
+\role{Senior Embedded Software Engineer}{2020 -- 2022}{Sartura}
+\begin{itemize}
+  \item Designed and developed sysrepo plugins enabling NETCONF based Linux system configuration (Deutsche Telekom open source \href{https://github.com/telekom/sysrepo-plugin-interfaces}{projects})
+  \item Extended \href{https://github.com/tanaza}{Tanaza's} open source software with wifi EasyMesh support and LAN client discovery capabilities
+\end{itemize}
+
+\vspace{1.2ex}
+
+\role{Embedded Software Engineer}{2016 -- 2020}{RT-RK}
+\begin{itemize}
+  \item Developed internal Python tools for RT-RK's custom testing framework
+  \item Implemented Python APIs integrating Wireshark, CANoe, and internal TTTech tooling
+  \item Contributed to the development of an in-car TV tuner (automotive set-top box)
+  \item Performed dynamic code analysis using Valgrind and Clang sanitizers
+  \item Conducted transport stream fuzzing of an antenna-connected automotive STB using AFL
+\end{itemize}
+
+\vspace{1.2ex}
+
+\role{Compiler Tools Engineer}{2015 -- 2016}{RT-RK -- Internship}
+\begin{itemize}
+  \item Implemented MIPS instructions for the LLVM backend
+  \item Translated the MIPS ISA (Instruction Set Architecture) to LLVM's tableGen language
+\end{itemize}
+
+\vspace{1.2ex}
+
+\role{Technical Support}{2013 -- 2015}{Hrvatski Telekom — Student Job}
+\begin{itemize}
+  \item Provided technical support to field technicians
+  \item Configured DSLAM (Digital Subscriber Line Access Multiplexer) devices and customer routers remotely
+\end{itemize}
+
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.34\textwidth}
+
+\sectiontitle{SKILLS}
+
+\begin{itemize}
+  \item C
+  \item Python
+  \item Linux
+  \item Operating Systems
+  \item Computer Networks
+  \item Debugging
+  \item Fuzzing
+  \item Network Penetration Testing
+  \item Web \& Mobile Application Penetration Testing
+\end{itemize}
+
+\vspace{2ex}
+
+\sectiontitle{EDUCATION}
+
+\textbf{Master's Degree in Computer Engineering}\\
+{\small Faculty of Electrical Engineering, Computer Science and Information Technology, Osijek}\\
+
+\textbf{High School Diploma in Electronics}\\
+{\small Electrical Engineering and Traffic school, Osijek}
+
+\vspace{2ex}
+
+\sectiontitle{CERTIFICATIONS}
+
+\mono{HTB CWES} — HTB Certified Web Exploitation Specialist\\
+\\
+{\color{muted}\small Preparing for HTB Certified Web Exploitation Expert (HTB CWEE)}
+
+\end{minipage}
+
+\vspace{2ex}
+{\color{rulec}\rule{\linewidth}{0.6pt}}
+
+\end{document}
+
